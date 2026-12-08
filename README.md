@@ -48,9 +48,8 @@ La réflexion gRPC est active : `grpcurl -plaintext localhost:9091 list` découv
 - Contrats `shop/v1` : catalogue, stock (avec release pour annuler une réservation), commandes.
 - Prix en centimes (`Money.cents`), pas de double.
 - Catalogue : consultation, liste filtrée, données initiales, logs d'appel.
+- Stock : quantités initiales, réserver, relâcher, réapprovisionner, pas de stock négatif.
 
 ## Où continuer
 
-- `inventory-service` : stock initial, réserver, relâcher, réapprovisionner, pas de stock négatif.
 - `order-service` : créer / relire / lot, tout ou rien, délai 2s, erreur avec le service en cause.
-- Tests d'intégration du stock et des commandes.
