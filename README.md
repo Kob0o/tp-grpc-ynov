@@ -43,9 +43,14 @@ mvn -pl order-service spring-boot:run
 
 La réflexion gRPC est active : `grpcurl -plaintext localhost:9091 list` découvre les services une fois qu'ils sont déclarés.
 
+## Déjà en place
+
+- Contrats `shop/v1` : catalogue, stock (avec release pour annuler une réservation), commandes.
+- Prix en centimes (`Money.cents`), pas de double.
+- Catalogue : consultation, liste filtrée, données initiales, logs d'appel.
+
 ## Où continuer
 
-- `shop-proto/src/main/proto/shop/v1/` : messages et RPC (unary, server streaming, client streaming, bidirectional).
-- Chaque service : beans qui étendent les classes générées, données initiales, codes de statut.
-- `order-service` : canaux `catalog` et `inventory` déjà configurés, délai `shop.grpc.deadline`.
-- Un interceptor de serveur pour tracer méthode, code et durée, sans toucher aux méthodes métier.
+- `inventory-service` : stock initial, réserver, relâcher, réapprovisionner, pas de stock négatif.
+- `order-service` : créer / relire / lot, tout ou rien, délai 2s, erreur avec le service en cause.
+- Tests d'intégration du stock et des commandes.
