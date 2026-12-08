@@ -49,7 +49,8 @@ La réflexion gRPC est active : `grpcurl -plaintext localhost:9091 list` découv
 - Prix en centimes (`Money.cents`), pas de double.
 - Catalogue : consultation, liste filtrée, données initiales, logs d'appel.
 - Stock : quantités initiales, réserver, relâcher, réapprovisionner, pas de stock négatif.
+- Commandes : création, relecture, lot, tout ou rien, délai configurable, service en cause dans l'erreur.
 
 ## Où continuer
 
-- `order-service` : créer / relire / lot, tout ou rien, délai 2s, erreur avec le service en cause.
+- Recette `grpcurl` des scénarios 1 à 11, sur les trois processus déjà démarrés.
