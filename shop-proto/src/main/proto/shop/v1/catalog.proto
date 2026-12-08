@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package shop.v1;
+
+option java_multiple_files = true;
+option java_package = "fr.ynov.shop.catalog.v1";
+option java_outer_classname = "CatalogProto";
+
+// Catalogue, port 9091.
+// Unary : consulter un produit (NOT_FOUND, INVALID_ARGUMENT).
+// Server streaming : lister les produits, filtre de catégorie optionnel.

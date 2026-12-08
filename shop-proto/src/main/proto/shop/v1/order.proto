@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package shop.v1;
+
+option java_multiple_files = true;
+option java_package = "fr.ynov.shop.order.v1";
+option java_outer_classname = "OrderProto";
+
+// Commandes, port 9093. Client du catalogue et du stock.
+// Unary : créer une commande, consulter une commande (NOT_FOUND).
+// Bidirectional streaming : un lot de commandes, un résultat par commande.
