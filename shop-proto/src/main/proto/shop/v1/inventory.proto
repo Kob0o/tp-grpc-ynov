@@ -6,6 +6,46 @@ option java_multiple_files = true;
 option java_package = "fr.ynov.shop.inventory.v1";
 option java_outer_classname = "InventoryProto";
 
-// Stock, port 9092.
-// Unary : consulter le stock, réserver (FAILED_PRECONDITION, INVALID_ARGUMENT).
-// Client streaming : réapprovisionner, puis un récapitulatif.
+service InventoryService {
+  rpc GetStock(GetStockRequest) returns (Stock);
+  rpc Reserve(ReserveRequest) returns (Reservation);
+  // Annule une réservation pour qu'une commande ratée ne garde aucune ligne.
+  rpc Release(ReleaseRequest) returns (Stock);
+  rpc Restock(stream RestockLine) returns (RestockSummary);
+}
+
+message GetStockRequest {
+  string sku = 1;
+}
+
+message Stock {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message ReserveRequest {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message Reservation {
+  string reservation_id = 1;
+  string sku = 2;
+  int32 quantity = 3;
+  int32 remaining = 4;
+}
+
+message ReleaseRequest {
+  string reservation_id = 1;
+}
+
+message RestockLine {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message RestockSummary {
+  int32 line_count = 1;
+  int32 total_units = 2;
+  repeated Stock levels = 3;
+}

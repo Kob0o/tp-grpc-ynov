@@ -6,6 +6,15 @@ option java_multiple_files = true;
 option java_package = "fr.ynov.shop.v1";
 option java_outer_classname = "CommonProto";
 
-// Types partagés par catalog, inventory et order.
-// Les montants se représentent sans nombre à virgule flottante
-// (par exemple un message Money en unités entières et nanos).
+// Livre, électronique, vêtement. 0 = pas de catégorie (utile pour le filtre optionnel).
+enum Category {
+  CATEGORY_UNSPECIFIED = 0;
+  CATEGORY_BOOK = 1;
+  CATEGORY_ELECTRONICS = 2;
+  CATEGORY_CLOTHING = 3;
+}
+
+// Prix en centimes, pas de double. 32,90 € = 3290.
+message Money {
+  int64 cents = 1;
+}

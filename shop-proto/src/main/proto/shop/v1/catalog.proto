@@ -2,10 +2,30 @@ syntax = "proto3";
 
 package shop.v1;
 
+import "shop/v1/common.proto";
+
 option java_multiple_files = true;
 option java_package = "fr.ynov.shop.catalog.v1";
 option java_outer_classname = "CatalogProto";
 
-// Catalogue, port 9091.
-// Unary : consulter un produit (NOT_FOUND, INVALID_ARGUMENT).
-// Server streaming : lister les produits, filtre de catégorie optionnel.
+service CatalogService {
+  rpc GetProduct(GetProductRequest) returns (Product);
+  rpc ListProducts(ListProductsRequest) returns (stream Product);
+}
+
+message Product {
+  string sku = 1;
+  string name = 2;
+  string description = 3;
+  Category category = 4;
+  Money price = 5;
+}
+
+message GetProductRequest {
+  string sku = 1;
+}
+
+message ListProductsRequest {
+  // absent = tous les produits. optional pour ne pas confondre avec la valeur 0 de l'enum.
+  optional Category category = 1;
+}

@@ -2,10 +2,61 @@ syntax = "proto3";
 
 package shop.v1;
 
+import "shop/v1/common.proto";
+
 option java_multiple_files = true;
 option java_package = "fr.ynov.shop.order.v1";
 option java_outer_classname = "OrderProto";
 
-// Commandes, port 9093. Client du catalogue et du stock.
-// Unary : créer une commande, consulter une commande (NOT_FOUND).
-// Bidirectional streaming : un lot de commandes, un résultat par commande.
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (Order);
+  rpc GetOrder(GetOrderRequest) returns (Order);
+  // Un résultat par commande. Une erreur est un message, le flux continue.
+  rpc SubmitOrders(stream CreateOrderRequest) returns (stream OrderResult);
+}
+
+message CreateOrderRequest {
+  string customer = 1;
+  repeated OrderLineRequest lines = 2;
+}
+
+message OrderLineRequest {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message Order {
+  string id = 1;
+  string customer = 2;
+  repeated OrderLine lines = 3;
+  Money total = 4;
+  string created_at = 5;
+}
+
+message OrderLine {
+  string sku = 1;
+  int32 quantity = 2;
+  string product_name = 3;
+  Money unit_price = 4;
+  Money line_total = 5;
+  string reservation_id = 6;
+}
+
+message GetOrderRequest {
+  string id = 1;
+}
+
+message OrderResult {
+  oneof outcome {
+    Order order = 1;
+    OrderFailure failure = 2;
+  }
+}
+
+message OrderFailure {
+  // Code gRPC d'origine : NOT_FOUND, FAILED_PRECONDITION, INVALID_ARGUMENT, UNAVAILABLE, DEADLINE_EXCEEDED.
+  string code = 1;
+  // catalog, inventory ou order.
+  string service = 2;
+  string message = 3;
+}
